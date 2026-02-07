@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X-TALK | AI & NLP Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">X</span>
+        <h1>X-TALK</h1>
+      </div>
+      <p class="tagline">Student learning & mental wellness</p>
+      <div class="lang-wrap">
+        <label for="lang">Language</label>
+        <select id="lang" aria-label="Response language">
+          {% for code, name in languages.items() %}
+          <option value="{{ code }}" {% if code == 'en' %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </header>
+
+    <main class="main">
+      <div id="chat" class="chat" role="log" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <p>Hi! I’m X-TALK. I can help with study tips, explaining topics, and a bit of support when things feel heavy.</p>
+          <p>Choose a language above and type a message to start.</p>
+        </div>
+      </div>
+
+      <form class="input-wrap" id="form" aria-label="Send a message">
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Type your message..."
+          aria-label="Message"
+          maxlength="4000"
+        ></textarea>
+        <button type="submit" id="send" aria-label="Send message">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </button>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <p>For crisis support, please reach out to a trusted adult or a helpline. This bot does not replace professional care.</p>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
